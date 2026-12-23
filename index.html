@@ -1,29 +1,194 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mimo Flix</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="mimo-kit.css"><script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script><script src="mimo-kit.js"></script><style>:root{--ac:#e50914;--ac2:#ff6a3d}
-.hero{min-height:62vh;display:flex;align-items:flex-end;padding:40px 0;position:relative;overflow:hidden;border-radius:0 0 28px 28px;transition:background .8s}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 70%)}.hero .wrap{position:relative;width:100%}.hero h1{margin:10px 0}.big{font-size:9rem;position:absolute;left:5%;top:8%;opacity:.25;animation:fl 6s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(20px) rotate(6deg)}}
-.row h2{display:flex;justify-content:space-between;align-items:center}.scroll{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}.scroll::-webkit-scrollbar{height:6px}.scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
-.p{flex:0 0 170px;aspect-ratio:2/3;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;scroll-snap-align:start;position:relative;overflow:hidden;transition:.3s;border:1px solid #ffffff18}.p:hover{transform:scale(1.07) translateY(-6px);z-index:2;box-shadow:0 20px 40px -10px #000}
-.p .e{font-size:3.6rem;text-align:center;margin-top:20px}.p b{font-size:.95rem;line-height:1.3}.p small{opacity:.8}.fav{position:absolute;top:8px;left:8px;background:#0008;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.chip{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--mut)}.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.star{color:#fbbf24}
-</style></head><body>
-<div class="nav"><div class="wrap"><div class="logo" style="-webkit-text-fill-color:#e50914">🎬 MIMO FLIX</div><ul><li><a href="#all">الكل</a></li><li><a href="#fav">المفضلة</a></li></ul><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">← البورتفوليو</a></div></div>
-<header class="hero" id="hero"><div class="big" id="hb">🎬</div><div class="wrap"><span class="tag" id="hg">مميز</span><h1 id="ht">…</h1><p class="mut" id="hd" style="max-width:560px"></p><br><button class="btn" id="hp">▶ شغّل التريلر</button> <button class="btn ghost" id="hf">♡ أضف للمفضلة</button></div></header>
-<div class="wrap"><section class="sec" id="all"><div class="grid" style="grid-template-columns:1fr auto;gap:10px"><input id="q" placeholder="🔍 دوّر على فيلم..."><select id="srt"><option value="r">الأعلى تقييم</option><option value="y">الأحدث</option><option value="n">أبجدي</option></select></div><div class="bar" id="cats"></div><div id="rows"></div></section>
-<section class="sec" id="fav"><h2>❤️ المفضلة</h2><div class="scroll" id="fv"></div></section></div>
-<div class="modal" id="m"><div class="box" id="mb"></div></div><div class="foot">Mimo Flix · أفلام وهمية بأسماء مؤلفة وصور مرسومة بالإيموجي · صنع Ahmed Qunana</div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>أفلام · Mimo</title>
+<meta name="description" content="تصفح أفلام: كروت ببوسترات وتقييمات، صفحة تفاصيل لكل فيلم، ترتيب بالأعلى تقييم والأحدث، وقائمة مفضلة بتتحفظ.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>أفلام</h1><span class="en">MIMO FLIX</span></header>
+<p class="lead">تصفح أفلام: كروت ببوسترات وتقييمات، صفحة تفاصيل لكل فيلم، ترتيب بالأعلى تقييم والأحدث، وقائمة مفضلة بتتحفظ.</p>
+<div id="prog" style="position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))"></div>
+
+<section class="panel">
+  <div class="phead"><h2>الأفلام</h2><span class="line"></span><span class="idx">01</span></div>
+  <div class="row" style="margin-bottom:12px">
+    <input id="q" type="text" placeholder="دوّر على فيلم…" style="flex:1;min-width:140px">
+    <select id="sort" style="flex:0 0 auto;padding:8px 10px;border-radius:10px;background:#101016;color:var(--ink);border:1px solid var(--ln);font-family:inherit">
+      <option value="rate">الأعلى تقييم</option>
+      <option value="new">الأحدث</option>
+      <option value="old">الأقدم</option>
+    </select>
+  </div>
+  <div id="grid" class="mg"></div>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2>التفاصيل</h2><span class="line"></span><span class="idx">02</span></div>
+  <div id="detail"><p style="color:var(--dim);font-size:.82rem;margin:0">اختار فيلم من فوق عشان تشوف تفاصيله.</p></div>
+</section>
+
+<section class="panel">
+  <div class="phead"><h2>المفضلة</h2><span class="line"></span><span class="idx">03</span></div>
+  <div id="favs"><p style="color:var(--dim);font-size:.82rem;margin:0">لسه مفيش أفلام في المفضلة.</p></div>
+</section>
+<style>
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.mc{background:#101016;border:1px solid var(--ln);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .15s}
+.mc:hover{border-color:var(--ac)}
+.mc .po{height:84px;display:grid;place-items:center;font-size:1.9rem;font-weight:900;color:#ff8b95;background:linear-gradient(140deg,#241a2c,#12121a)}
+.mc .bd{padding:8px}
+.mc b{display:block;font-size:.82rem;margin-bottom:2px}
+.mc span{font-size:.72rem;color:var(--dim)}
+.mc .rt{color:#ffc177;font-weight:800;font-size:.76rem}
+.dt{display:flex;gap:14px;flex-wrap:wrap}
+.dt .po{width:110px;height:140px;border-radius:12px;display:grid;place-items:center;font-size:2.6rem;font-weight:900;color:#ff8b95;background:linear-gradient(140deg,#241a2c,#12121a);border:1px solid var(--ln)}
+.dt h3{margin:0 0 4px;font-size:1.05rem}
+.dt p{color:var(--dim);font-size:.82rem;line-height:1.8;margin:6px 0}
+.fl{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+
+<footer><span>Mimo · MIMO FLIX</span><span>Mimo-Flix · batch-ha28</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
 <script>
-const M=[['ليلة النيون','أكشن',2025,8.7,'🌃','#7c3aed,#0ea5e9','مطاردة في مدينة لا تنام، وكل ثانية بتفرق.'],['الصحراء الأخيرة','مغامرة',2024,8.2,'🏜️','#f59e0b,#b45309','رحلة عبر الرمال بحثاً عن مدينة مفقودة.'],['كوكب Mimo','خيال علمي',2026,9.1,'🪐','#4f46e5,#06b6d4','رائد فضاء يكتشف كوكباً بيتكلم عربي.'],['بيت الأشباح','رعب',2023,7.4,'👻','#111827,#6b7280','ليلة واحدة في بيت قديم... ومحدش يخرج.'],['ضحكة','كوميدي',2025,8.0,'😂','#f43f5e,#fb923c','٣ أصحاب وخطة سرقة بايظة من أولها.'],['قلب الجبل','دراما',2022,8.5,'🏔️','#0f766e,#334155','حكاية عيلة على قمة جبل ومواجهة مع الماضي.'],['سباق الليل','أكشن',2024,7.9,'🏎️','#dc2626,#1f2937','سواق شاب وآخر سباق في حياته.'],['أمل','دراما',2026,8.8,'🌅','#ea580c,#7e22ce','قصة صمود ولقاء بعد عشر سنين.'],['روبوت صغير','خيال علمي',2023,8.3,'🤖','#0891b2,#4338ca','روبوت صغير يتعلم يحس.'],['الكنز','مغامرة',2025,7.7,'🗺️','#ca8a04,#166534','خريطة قديمة وسر جوه مركب غرقان.'],['ليلة الرعب','رعب',2026,7.1,'🧛','#7f1d1d,#0c0a09','ضيف غريب وعشاء مش هيتنسى.'],['يوم عادي','كوميدي',2022,7.8,'☕','#65a30d,#0f766e','يوم عادي جداً... لحد ما حاجة غريبة حصلت.']];
-let cat='الكل',fav=store.get('f',[]),cur=0;const cats=['الكل',...new Set(M.map(x=>x[1]))];
-function card(x){const i=M.indexOf(x);return`<div class="p" style="background:linear-gradient(160deg,${x[5]})" onclick="det(${i})"><button class="fav" onclick="event.stopPropagation();tf(${i})">${fav.includes(i)?'❤️':'🤍'}</button><div class="e">${x[4]}</div><div><b>${x[0]}</b><br><small><span class="star">★</span> ${x[3]} · ${x[2]}</small></div></div>`}
-function render(){$('#cats').innerHTML=cats.map(c=>`<button class="chip ${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');
- const q=$('#q').value.trim(),s=$('#srt').value;let L=M.filter(x=>(cat=='الكل'||x[1]==cat)&&x[0].includes(q));L.sort((a,b)=>s=='r'?b[3]-a[3]:s=='y'?b[2]-a[2]:a[0].localeCompare(b[0],'ar'));
- const gs=cat=='الكل'?[...new Set(L.map(x=>x[1]))]:[cat];$('#rows').innerHTML=L.length?gs.map(g=>{const l=L.filter(x=>x[1]==g);return l.length?`<div class="row"><h2>${g}</h2><div class="scroll">${l.map(card).join('')}</div></div>`:''}).join(''):'<p class="mut">مفيش نتائج 🤷</p>';
- $('#fv').innerHTML=fav.length?fav.map(i=>card(M[i])).join(''):'<p class="mut">لسه مفيش مفضلة، دوس 🤍 على أي فيلم.</p>';hero()}
-function hero(){const x=M[cur];$('#hero').style.background=`linear-gradient(135deg,${x[5]})`;$('#hb').textContent=x[4];$('#hg').textContent=x[1]+' · '+x[2];$('#ht').textContent=x[0];$('#hd').textContent=x[6];$('#hf').textContent=fav.includes(cur)?'❤️ في المفضلة':'♡ أضف للمفضلة'}
-function tf(i){fav=fav.includes(i)?fav.filter(x=>x!=i):[...fav,i];store.set('f',fav);render();toast(fav.includes(i)?'اتضاف للمفضلة':'اتشال من المفضلة')}
-function det(i){const x=M[i];$('#mb').innerHTML=`<div style="height:180px;border-radius:14px;background:linear-gradient(135deg,${x[5]});display:grid;place-items:center;font-size:5rem;margin-bottom:14px">${x[4]}</div><h2>${x[0]}</h2><p class="mut"><span class="star">★</span> ${x[3]} · ${x[1]} · ${x[2]}</p><p style="margin:12px 0">${x[6]}</p><div id="tr" style="height:6px;background:var(--bg2);border-radius:9px;overflow:hidden;margin-bottom:12px"><i style="display:block;height:100%;width:0;background:var(--ac)"></i></div><button class="btn" onclick="play()">▶ تريلر</button> <button class="btn ghost" onclick="tf(${i});det(${i})">${fav.includes(i)?'❤️':'🤍'} مفضلة</button> <button class="btn ghost" onclick="closeModal('m')">إغلاق</button>`;openModal('m')}
-function play(){const b=$('#tr i');b.style.transition='none';b.style.width='0';setTimeout(()=>{b.style.transition='width 4s linear';b.style.width='100%'},30);toast('🎞️ التريلر شغال (تجريبي)')}
-$('#hp').onclick=()=>det(cur);$('#hf').onclick=()=>tf(cur);$('#q').oninput=render;$('#srt').onchange=render;
-setInterval(()=>{if(!$('#m').classList.contains('open')){cur=(cur+1)%M.length;hero()}},5000);render();
-</script></body></html>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight||1;var p=document.getElementById('prog');if(p)p.style.width=(h.scrollTop/m*100)+'%';},{passive:true});
+var ARD='٠١٢٣٤٥٦٧٨٩';function ar(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
+
+var M=[
+ {t:'الممر الضيق',y:2019,r:8.4,g:['غموض','دراما'],i:'🌫️',d:'عيلة بتتوه في ممر جبلي، وكل واحد بيحكي الحكاية بشكل مختلف.'},
+ {t:'آخر قطار',y:2021,r:7.9,g:['أكشن','إثارة'],i:'🚂',d:'ركاب قطار ليلي بيكتشفوا إن الرحلة مش زي ما كانت مكتوبة.'},
+ {t:'ساعة رملية',y:2023,r:8.8,g:['خيال علمي'],i:'⏳',d:'بنت بتلاقي ساعة بترجّع دقيقة واحدة كل مرة، والثمن غالي.'},
+ {t:'صوت البحر',y:2018,r:7.2,g:['دراما'],i:'🌊',d:'صياد بيرجع لقريته بعد عشرين سنة ويحاول يفهم اللي اتغير.'},
+ {t:'الورقة الأخيرة',y:2022,r:8.1,g:['جريمة'],i:'📄',d:'محقق بيراجع قضية قديمة من ورقة واحدة ناقصة.'},
+ {t:'مدينة بلا شمس',y:2020,r:8.6,g:['خيال علمي','دراما'],i:'🌃',d:'مدينة عايشة تحت سقف صناعي، وشاب بيحاول يشوف السما.'},
+ {t:'خطوة زيادة',y:2024,r:7.6,g:['كوميدي'],i:'👟',d:'ساعي بريد بيركض ماراثون من غير تدريب عشان يوصل قبل الغروب.'},
+ {t:'ليلة القمر',y:2017,r:8.0,g:['رومانسي'],i:'🌙',d:'اتنين بيتقابلوا كل ليلة قمر في نفس المكان لثلاث سنين.'},
+ {t:'رقم ٧',y:2022,r:7.4,g:['إثارة'],i:'7️⃣',d:'سبع غرف، سبع ألغاز، وباب واحد بس هو اللي بيطلع.'},
+ {t:'حكاية جدتي',y:2016,r:8.3,g:['دراما','تاريخي'],i:'🕰️',d:'ست كبيرة بتحكي لمتة أحفادها حكاية عمرها كله.'},
+ {t:'السد',y:2023,r:7.8,g:['أكشن'],i:'🧱',d:'مهندسة لازم تفتح السد أو المدينة كلها تغرق.'},
+ {t:'ضوء بعيد',y:2021,r:8.5,g:['خيال علمي'],i:'🔭',d:'إشارة من نجم بعيد، وفريق صغير بيحاول يفك شفرتها.'}
+];
+var favs=[], sortKey='rate', q='';
+try{ favs=JSON.parse(localStorage.getItem('mimo-flix-favs')||'[]'); }catch(e){ favs=[]; }
+function saveFavs(){ try{ localStorage.setItem('mimo-flix-favs',JSON.stringify(favs)); }catch(e){} }
+function mono(t){ var w=t.split(' ')[0]; if(w.length>3&&w.slice(0,2)==='ال') w=w.slice(2); return w[0]||t[0]; }
+function list(){
+  var out=M.map(function(m,i){ return {m:m,i:i}; });
+  if(q) out=out.filter(function(x){ return x.m.t.indexOf(q)>=0 || x.m.g.join(' ').indexOf(q)>=0; });
+  out.sort(function(a,b){
+    if(sortKey==='rate') return b.m.r-a.m.r;
+    if(sortKey==='new') return b.m.y-a.m.y;
+    return a.m.y-b.m.y;
+  });
+  return out;
+}
+function render(){
+  var el=document.getElementById('grid');
+  var rows=list();
+  el.innerHTML = rows.length? rows.map(function(x){
+    var ini=mono(x.m.t);
+    return '<div class="mc" data-i="'+x.i+'"><div class="po">'+ini+'</div><div class="bd">'+
+      '<b>'+x.m.t+'</b><span>'+ar(x.m.y)+' · '+x.m.g.join(' / ')+'</span><div class="rt">'+ar(x.m.r.toFixed(1))+' من ١٠</div></div></div>';
+  }).join('') : '<p style="color:var(--dim);font-size:.82rem">مفيش فيلم بالاسم ده.</p>';
+  [].forEach.call(el.querySelectorAll('.mc'),function(c){ c.onclick=function(){ detail(+this.dataset.i); }; });
+  renderFavs();
+}
+function detail(i){
+  var m=M[i], isFav=favs.indexOf(i)>=0;
+  document.getElementById('detail').innerHTML =
+    '<div class="dt"><div class="po">'+mono(m.t)+'</div><div style="flex:1;min-width:170px">'+
+    '<h3>'+m.t+' <span style="color:var(--dim);font-size:.8rem">('+ar(m.y)+')</span></h3>'+
+    '<p>'+m.d+'</p><p style="color:#ffc177;font-weight:800">'+ar(m.r.toFixed(1))+' من ١٠ · '+m.g.join(' / ')+'</p>'+
+    '<div class="fl"><button id="favb">'+(isFav?'❤ في المفضلة':'♡ أضف للمفضلة')+'</button>'+
+    '<button id="trb">▶ شغّل التريلر</button></div>'+
+    '<p id="dmsg" style="color:var(--dim);font-size:.76rem"></p></div></div>';
+  document.getElementById('favb').onclick=function(){
+    var k=favs.indexOf(i);
+    if(k>=0) favs.splice(k,1); else favs.push(i);
+    saveFavs(); detail(i); renderFavs(); MIMO_SFX.beep(620,.06,'square');
+  };
+  document.getElementById('trb').onclick=function(){
+    document.getElementById('dmsg').textContent='التريلر مش متاح في النسخة دي، بس التفاصيل والتقييم كاملين.';
+  };
+}
+function renderFavs(){
+  var el=document.getElementById('favs');
+  if(!favs.length){ el.innerHTML='<p style="color:var(--dim);font-size:.82rem;margin:0">لسه مفيش أفلام في المفضلة.</p>'; return; }
+  el.innerHTML='<div class="fl">'+favs.map(function(i){
+    return '<button data-i="'+i+'">'+M[i].t+' ✕</button>';
+  }).join('')+'</div>';
+  [].forEach.call(el.querySelectorAll('button'),function(b){
+    b.onclick=function(){ var i=+this.dataset.i; favs=favs.filter(function(x){return x!==i}); saveFavs(); renderFavs(); };
+  });
+}
+document.getElementById('q').oninput=function(){ q=this.value.trim(); render(); };
+document.getElementById('sort').onchange=function(){ sortKey=this.value; render(); };
+render();
+window.__ok=1; window.__probe={films:M.length,favs:favs.length};
+
+</script>
+</body>
+</html>
